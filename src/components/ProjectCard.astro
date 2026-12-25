@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  name: string;
+  description: string;
+  url: string;
+  logo?: ImageMetadata;
+}
+
+const { name, description, url, logo } = Astro.props;
+const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+
+<section
+  class="not-prose relative surface-card-interactive mt-6 sm:mt-8 flex items-center gap-4 sm:gap-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] p-5 sm:p-6 rounded-lg group"
+>
+  {
+    logo && (
+      <Image
+        src={logo}
+        alt=""
+        aria-hidden="true"
+        width={56}
+        height={56}
+        class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-md"
+      />
+    )
+  }
+  <section class="space-y-1 min-w-0 flex-1">
+    <h2 class="text-lg sm:text-xl font-semibold text-[#111111] dark:text-[#F5F5F5]">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="animated-underline after:content-[''] after:absolute after:inset-0 after:rounded-lg"
+      >
+        {name}
+      </a>
+    </h2>
+    <p class="text-base font-normal text-[#262626] dark:text-[#D4D4D4] leading-relaxed">
+      {description}
+    </p>
+    <p class="font-mono text-xs text-[#666666] dark:text-[#8A8A8A] truncate">{host}</p>
+  </section>
+  <span
+    aria-hidden="true"
+    class="text-[#262626] dark:text-[#D4D4D4] group-hover:text-[#111111] dark:group-hover:text-[#F5F5F5] transition-colors duration-300 shrink-0"
+  >
+    <Arrow
+      direction="up-right"
+      class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+    />
+  </span>
+</section>

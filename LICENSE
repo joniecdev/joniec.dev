@@ -1,0 +1,43 @@
+This repository uses a split license separating the website's source code from its written content, personal identity, and branding.
+
+================================================================================
+1. CONTENT, PERSONAL INFORMATION & BRANDING — ALL RIGHTS RESERVED
+================================================================================
+
+Copyright (c) 2026 Jakub Joniec. All rights reserved.
+
+The following materials in this repository are NOT covered by the MIT License and may not be reproduced, republished, or used without explicit written permission:
+
+- All blog articles and written page copy (including `src/content/blog/`, biographical and descriptive copy in `src/pages/`, and profile summaries in `src/pages/llms.txt.ts` and `src/layouts/BaseLayout.astro`)
+- Personal name, contact details, social profile links, and author metadata representing Jakub Joniec
+- Photographs, screenshots, and article media (`src/assets/` and `docs/assets/`)
+- Visual identity and branding assets, including the "J" monogram and logotype (`src/components/Logo.astro`, `public/favicon*`, `public/icon-*`, `public/apple-touch-icon.png`, and `public/og-image.png`)
+
+If you fork or reuse the code of this repository to build your own site, you must remove and replace all of the items listed above prior to publishing.
+
+================================================================================
+2. SOURCE CODE — MIT LICENSE
+================================================================================
+
+MIT License
+
+Copyright (c) 2026 Jakub Joniec
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the source code, layout components, stylesheets, and build configuration of
+this software (the "Software", excluding the reserved materials listed in
+Section 1), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom
+the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
