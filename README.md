@@ -1,4 +1,10 @@
-# joniec.dev
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/logo-light.svg" />
+  <img alt="joniec.dev" src="./docs/assets/logo-light.svg" width="280" />
+</picture>
+
+<br />
 
 Source code for my personal website and blog: **[joniec.dev](https://joniec.dev)**.
 
