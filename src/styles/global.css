@@ -11,7 +11,7 @@
   font-family: 'Outfit';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/outfit-latin-400-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -29,7 +29,7 @@
   font-family: 'Outfit';
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/outfit-latin-600-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -47,7 +47,7 @@
   font-family: 'Outfit';
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/outfit-latin-700-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -80,10 +80,14 @@
 
   html {
     color-scheme: light;
-    @apply bg-white text-[#111111] antialiased scroll-smooth text-[17px] md:text-[17.5px] xl:text-[18px];
+    @apply bg-white text-[#111111] antialiased text-[17px] md:text-[17.5px] xl:text-[18px];
     overflow-y: scroll;
     scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1px);
+  }
+
+  html:focus-within {
+    scroll-behavior: smooth;
   }
 
   html.dark {
@@ -97,6 +101,7 @@
 
   body {
     @apply font-sans selection:bg-neutral-200 selection:text-[#111111] dark:selection:bg-neutral-800 dark:selection:text-[#F5F5F5];
+    font-size-adjust: from-font;
     overflow-x: clip;
   }
 
@@ -123,7 +128,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html:focus-within {
       scroll-behavior: auto;
     }
 
@@ -136,6 +141,22 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @layer components {

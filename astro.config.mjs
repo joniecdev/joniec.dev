@@ -66,15 +66,12 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         navigateFallback: null,
-        globPatterns: ['**/*.{html,css,js,json,woff2,png,jpg,jpeg,svg,webp,avif,webmanifest}'],
-        globIgnores: [
-          '404.html',
-          'blog/*/*',
-          'blog/*/*/**',
-          '_astro/!(about-photo*|*.css)',
-          'og-image.png',
-          'apple-touch-icon.png',
-          'favicon-96x96.png',
+        globPatterns: [
+          'offline/index.html',
+          'fonts/*.woff2',
+          'favicon.svg',
+          'icon-*.png',
+          'manifest*.webmanifest',
         ],
         runtimeCaching: [
           {
@@ -87,7 +84,7 @@ export default defineConfig({
                     new Request(request.url, {
                       method: request.method,
                       headers: request.headers,
-                      cache: 'no-store',
+                      cache: request.cache === 'only-if-cached' ? 'default' : request.cache,
                       credentials: 'same-origin',
                       redirect: 'follow',
                     }),
@@ -103,21 +100,6 @@ export default defineConfig({
               ],
               precacheFallback: {
                 fallbackURL: '/offline',
-              },
-            },
-          },
-          {
-            urlPattern: ({ sameOrigin, url, request }) =>
-              sameOrigin &&
-              ((url.pathname.startsWith('/_astro/') &&
-                !url.pathname.endsWith('.css') &&
-                !url.pathname.startsWith('/_astro/about-photo')) ||
-                (['image', 'video', 'audio'].includes(request.destination) &&
-                  request.referrer.includes('/blog/'))),
-            handler: 'NetworkOnly',
-            options: {
-              fetchOptions: {
-                cache: 'no-store',
               },
             },
           },
@@ -223,6 +205,6 @@ export default defineConfig({
     ],
   },
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
 });
