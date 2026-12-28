@@ -21,6 +21,7 @@ interface Props {
   robots?: string;
   noindex?: boolean;
   minimal?: boolean;
+  expectId?: string;
 }
 
 const {
@@ -37,6 +38,7 @@ const {
   robots,
   noindex = false,
   minimal = false,
+  expectId = 'main-content',
 } = Astro.props;
 
 const isDefaultOgImage = image === '/og-image.png';
@@ -192,7 +194,9 @@ const articleSchema = type === 'article' ? {
     {personSchema && <script type="application/ld+json" is:inline set:html={safeJsonLd(personSchema)} />}
     {articleSchema && <script type="application/ld+json" is:inline set:html={safeJsonLd(articleSchema)} />}
 
-    <script is:inline>
+    <link rel="expect" href={`#${expectId}`} {...({ blocking: 'render' } as any)} />
+
+    <script is:inline {...({ blocking: 'render' } as any)}>
       (() => {
         const updatePwaTheme = (isDark) => {
           const color = isDark ? '#0a0a0a' : '#ffffff';
@@ -239,6 +243,56 @@ const articleSchema = type === 'article' ? {
         colorSchemeQuery.addEventListener('change', handleSchemeChange);
       })();
     </script>
+    {
+      !minimal && (
+        <script is:inline type="speculationrules">
+          {
+            "prefetch": [
+              {
+                "where": {
+                  "and": [
+                    { "href_matches": "/*" },
+                    { "selector_matches": "header a[href]" },
+                    { "not": { "href_matches": "/offline" } }
+                  ]
+                },
+                "eagerness": "eager"
+              },
+              {
+                "where": {
+                  "and": [
+                    { "href_matches": "/*" },
+                    { "not": { "href_matches": "/offline" } },
+                    { "not": { "href_matches": "/offline/*" } },
+                    { "not": { "href_matches": "/rss.xml" } },
+                    { "not": { "href_matches": "/llms.txt" } },
+                    { "not": { "href_matches": "/*.xml" } },
+                    { "not": { "href_matches": "/*.txt" } }
+                  ]
+                },
+                "eagerness": "moderate"
+              }
+            ],
+            "prerender": [
+              {
+                "where": {
+                  "and": [
+                    { "href_matches": "/*" },
+                    { "not": { "href_matches": "/offline" } },
+                    { "not": { "href_matches": "/offline/*" } },
+                    { "not": { "href_matches": "/rss.xml" } },
+                    { "not": { "href_matches": "/llms.txt" } },
+                    { "not": { "href_matches": "/*.xml" } },
+                    { "not": { "href_matches": "/*.txt" } }
+                  ]
+                },
+                "eagerness": "moderate"
+              }
+            ]
+          }
+        </script>
+      )
+    }
   </head>
   <body class:list={['flex flex-col', minimal ? 'min-h-dvh' : 'min-h-screen']}>
     {
@@ -269,6 +323,99 @@ const articleSchema = type === 'article' ? {
       )
     }
     {!minimal && <Footer />}
+    {
+      !minimal && (
+        <script is:inline>
+          (() => {
+            if (HTMLScriptElement.supports?.('speculationrules')) return;
+            const conn = navigator.connection;
+            if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+
+            const seen = new Set();
+            const supportsLinkPrefetch = (() => {
+              try {
+                return document.createElement('link').relList?.supports?.('prefetch') ?? false;
+              } catch {
+                return false;
+              }
+            })();
+
+            const prefetchUrl = (rawHref) => {
+              if (!navigator.onLine || !rawHref) return;
+              let url;
+              try {
+                url = new URL(rawHref, location.href);
+              } catch {
+                return;
+              }
+              if (url.origin !== location.origin) return;
+              if (url.pathname === location.pathname && url.search === location.search) return;
+              if (url.pathname === '/offline' || /\.(xml|txt)$/i.test(url.pathname)) return;
+
+              const key = url.origin + url.pathname + url.search;
+              if (seen.has(key)) return;
+              seen.add(key);
+
+              if (supportsLinkPrefetch) {
+                const link = document.createElement('link');
+                link.rel = 'prefetch';
+                link.href = key;
+                link.as = 'document';
+                document.head.appendChild(link);
+              } else {
+                fetch(key, { credentials: 'same-origin', priority: 'low' }).catch(() => {});
+              }
+            };
+
+            let hoverTimer = 0;
+            document.addEventListener(
+              'pointerover',
+              (e) => {
+                if (e.pointerType === 'touch') return;
+                const a = e.target.closest?.('a[href]');
+                if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+                clearTimeout(hoverTimer);
+                hoverTimer = window.setTimeout(() => prefetchUrl(a.href), 65);
+              },
+              { passive: true }
+            );
+
+            document.addEventListener(
+              'pointerdown',
+              (e) => {
+                const a = e.target.closest?.('a[href]');
+                if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+                prefetchUrl(a.href);
+              },
+              { passive: true }
+            );
+
+            document.addEventListener(
+              'focusin',
+              (e) => {
+                const a = e.target.closest?.('a[href]');
+                if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+                prefetchUrl(a.href);
+              },
+              { passive: true }
+            );
+
+            const warmCoreNav = () => {
+              const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+              idle(() => {
+                document.querySelectorAll('header a[href]').forEach((a) => prefetchUrl(a.href));
+              });
+            };
+
+            if (document.readyState === 'complete') {
+              warmCoreNav();
+            } else {
+              window.addEventListener('load', warmCoreNav, { once: true });
+            }
+          })();
+        </script>
+      )
+    }
     {
       import.meta.env.PROD && (
         <script is:inline>

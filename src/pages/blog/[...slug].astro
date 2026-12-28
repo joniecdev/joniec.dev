@@ -42,9 +42,10 @@ const postOgType = postOgImage ? ogMimeMap[postOgImage.format] : undefined;
     description: post.data.project.description,
     url: post.data.project.url,
   } : undefined}
+  expectId="article-header"
 >
   <article class="space-y-6 sm:space-y-8">
-    <header class="space-y-4 border-b border-neutral-200 dark:border-neutral-800 pb-6 sm:pb-8">
+    <header id="article-header" class="space-y-4 border-b border-neutral-200 dark:border-neutral-800 pb-6 sm:pb-8">
       <div class="flex items-center justify-between font-mono text-[#666666] dark:text-[#8A8A8A]">
         <a
           href="/blog"
