@@ -168,25 +168,92 @@ const isBlog = pathname.startsWith('/blog');
 <script is:inline>
   const initContactNav = () => {
     const contactBtn = document.getElementById('nav-contact-btn');
-    if (!contactBtn) return;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    contactBtn.onclick = (e) => {
-      const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
-      if (isHomePage) {
-        e.preventDefault();
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-          if (window.location.hash !== '#contact') {
-            history.pushState(null, '', '#contact');
+    let scrollRaf = 0;
+    const cancelSmoothScroll = () => {
+      if (scrollRaf) {
+        cancelAnimationFrame(scrollRaf);
+        scrollRaf = 0;
+      }
+      window.removeEventListener('wheel', cancelSmoothScroll);
+      window.removeEventListener('touchstart', cancelSmoothScroll);
+      window.removeEventListener('pointerdown', cancelSmoothScroll);
+      window.removeEventListener('keydown', cancelSmoothScroll);
+    };
+
+    const fastScrollTo = (target, duration = 320) => {
+      cancelSmoothScroll();
+      if (prefersReducedMotion()) {
+        target.scrollIntoView({ behavior: 'auto' });
+        return;
+      }
+
+      const header = document.getElementById('site-header');
+      const headerOffset = header ? header.offsetHeight + 1 : 0;
+      const startY = window.scrollY;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const rawTargetY = target.getBoundingClientRect().top + startY - headerOffset;
+      const targetY = Math.max(0, Math.min(rawTargetY, maxScroll));
+      const distance = targetY - startY;
+
+      if (Math.abs(distance) < 2) return;
+
+      window.addEventListener('wheel', cancelSmoothScroll, { passive: true, once: true });
+      window.addEventListener('touchstart', cancelSmoothScroll, { passive: true, once: true });
+      window.addEventListener('pointerdown', cancelSmoothScroll, { passive: true, once: true });
+      window.addEventListener('keydown', cancelSmoothScroll, { passive: true, once: true });
+
+      let startTime = 0;
+      const step = (now) => {
+        if (!startTime) startTime = now;
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        window.scrollTo({ top: Math.round(startY + distance * eased), behavior: 'instant' });
+        if (t < 1) {
+          scrollRaf = requestAnimationFrame(step);
+        } else {
+          scrollRaf = 0;
+          cancelSmoothScroll();
+        }
+      };
+
+      scrollRaf = requestAnimationFrame(step);
+    };
+
+    if (contactBtn) {
+      contactBtn.onclick = (e) => {
+        const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
+        if (isHomePage) {
+          e.preventDefault();
+          const contactSection = document.getElementById('contact');
+          if (contactSection) {
+            fastScrollTo(contactSection, 320);
+            if (window.location.hash !== '#contact') {
+              history.pushState(null, '', '#contact');
+            }
           }
         }
+        if (e.detail !== 0) {
+          contactBtn.blur();
+        }
+      };
+    }
+
+    if (window.location.hash === '#contact') {
+      const startHashScroll = () => {
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          requestAnimationFrame(() => fastScrollTo(contactSection, 340));
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startHashScroll, { once: true });
+      } else {
+        startHashScroll();
       }
-      if (e.detail !== 0) {
-        contactBtn.blur();
-      }
-    };
+    }
   };
 
   const initThemeToggle = () => {

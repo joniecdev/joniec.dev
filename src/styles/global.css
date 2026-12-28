@@ -80,14 +80,10 @@
 
   html {
     color-scheme: light;
-    @apply bg-white text-[#111111] antialiased text-[17px] md:text-[17.5px] xl:text-[18px];
+    @apply bg-white text-[#111111] antialiased scroll-smooth text-[17px] md:text-[17.5px] xl:text-[18px];
     overflow-y: scroll;
     scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1px);
-  }
-
-  html:focus-within {
-    scroll-behavior: smooth;
   }
 
   html.dark {
@@ -128,7 +124,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html:focus-within {
+    html {
       scroll-behavior: auto;
     }
 
