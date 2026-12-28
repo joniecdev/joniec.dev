@@ -307,21 +307,26 @@ const isBlog = pathname.startsWith('/blog');
 
     const shortQuery = window.matchMedia('(max-height: 500px)');
     let lastY = 0;
-    let initializedY = false;
     let ticking = false;
+
+    const syncLastY = () => {
+      lastY = window.scrollY;
+    };
+
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(syncLastY);
+    } else {
+      window.addEventListener('load', syncLastY, { once: true });
+    }
 
     const resetHeader = () => {
       header.classList.remove('is-hidden');
-      initializedY = false;
+      requestAnimationFrame(syncLastY);
     };
 
     const updateOnScroll = () => {
       ticking = false;
       const currentY = window.scrollY;
-      if (!initializedY) {
-        lastY = currentY;
-        initializedY = true;
-      }
       if (!shortQuery.matches) {
         if (header.classList.contains('is-hidden')) {
           header.classList.remove('is-hidden');
