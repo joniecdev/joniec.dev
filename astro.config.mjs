@@ -83,7 +83,6 @@ export default defineConfig({
                   requestWillFetch: async ({ request }) =>
                     new Request(request.url, {
                       method: request.method,
-                      headers: request.headers,
                       cache: request.cache === 'only-if-cached' ? 'default' : request.cache,
                       credentials: 'same-origin',
                       redirect: 'follow',

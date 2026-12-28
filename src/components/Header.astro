@@ -103,7 +103,7 @@ const isBlog = pathname.startsWith('/blog');
 
   <div
     id="mobile-menu"
-    class="sm:hidden absolute top-full right-0 z-20 w-auto min-w-[140px] max-h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top,0px)-0.5rem)] backdrop-blur-lg bg-white/60 dark:bg-[#0a0a0a]/60 border-b border-l border-neutral-200 dark:border-neutral-800 rounded-bl-lg rounded-br-none rounded-t-none transition-all duration-200 ease-out opacity-0 -translate-y-1 pointer-events-none invisible overflow-y-auto shadow-popover dark:shadow-popover-dark"
+    class="sm:hidden absolute top-full right-0 z-20 w-auto min-w-[140px] max-h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top,0px)-0.5rem)] backdrop-blur-lg bg-white/60 dark:bg-[#0a0a0a]/60 border-b border-l border-neutral-200 dark:border-neutral-800 rounded-bl-lg rounded-br-none rounded-t-none transition-[opacity,transform,visibility] duration-200 ease-out opacity-0 -translate-y-1 pointer-events-none invisible overflow-y-auto shadow-popover dark:shadow-popover-dark"
   >
     <nav class="pt-2 pb-[15px] flex flex-col" aria-label="Mobile navigation">
       <a
@@ -167,26 +167,50 @@ const isBlog = pathname.startsWith('/blog');
 
 <script is:inline>
   const initContactNav = () => {
-    const contactBtn = document.getElementById('nav-contact-btn');
-    if (!contactBtn) return;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const CONTACT_SCROLL_KEY = 'joniec_scroll_contact';
 
-    contactBtn.onclick = (e) => {
+    const scrollToContact = (historyMode) => {
+      const contactSection = document.getElementById('contact');
+      if (!contactSection) return;
+      contactSection.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      if (historyMode && window.location.hash !== '#contact') {
+        history[historyMode === 'push' ? 'pushState' : 'replaceState'](null, '', '#contact');
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const link = e.target.closest?.('a[href="/#contact"]');
+      if (!link) return;
+
       const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
       if (isHomePage) {
         e.preventDefault();
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-          if (window.location.hash !== '#contact') {
-            history.pushState(null, '', '#contact');
-          }
-        }
+        scrollToContact('push');
+      } else if (!prefersReducedMotion()) {
+        try {
+          sessionStorage.setItem(CONTACT_SCROLL_KEY, '1');
+          e.preventDefault();
+          window.location.assign('/');
+        } catch (err) {}
       }
       if (e.detail !== 0) {
-        contactBtn.blur();
+        link.blur();
       }
-    };
+    });
+
+    try {
+      if (sessionStorage.getItem(CONTACT_SCROLL_KEY) === '1') {
+        sessionStorage.removeItem(CONTACT_SCROLL_KEY);
+        const run = () => requestAnimationFrame(() => requestAnimationFrame(() => scrollToContact('replace')));
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', run, { once: true });
+        } else {
+          run();
+        }
+      }
+    } catch (err) {}
   };
 
   const initThemeToggle = () => {
