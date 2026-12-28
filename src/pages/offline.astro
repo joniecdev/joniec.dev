@@ -1,54 +1,88 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Arrow from '../components/Arrow.astro';
 ---
 
 <BaseLayout
   title="Offline"
-  description="This page requires an internet connection."
+  description="Unable to load this page. Check your network connection or come back later."
   noindex
+  minimal
 >
-  <section class="pb-8 sm:pb-12 space-y-6">
-    <div class="font-mono text-xs text-[#666666] dark:text-[#8A8A8A] uppercase tracking-wider">
-      // NO CONNECTION
-    </div>
+  <div class="flex-grow flex flex-col justify-between gap-10 w-full max-w-md mx-auto px-5 sm:px-6 py-6 sm:py-8 short:py-5">
+    <div aria-hidden="true"></div>
 
-    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-tight">
-      You're offline.
-    </h1>
-
-    <p class="text-lg sm:text-xl text-[#262626] dark:text-[#D4D4D4] max-w-xl leading-relaxed font-normal">
-      This page requires an internet connection. Reconnect and refresh, or head back to the cached pages.
-    </p>
-
-    <div class="pt-2 flex flex-wrap items-center gap-3">
-      <a
-        href="/"
-        class="surface-btn inline-flex items-center gap-2 px-4 py-2 text-sm sm:text-base font-semibold border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] text-[#111111] dark:text-[#F5F5F5] rounded-md group active:scale-[0.98]"
-      >
-        <Arrow direction="left" class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-x-1" />
-        <span>Back to home</span>
-      </a>
-
-      <button
-        id="offline-refresh-btn"
-        type="button"
-        class="surface-btn inline-flex items-center gap-2 px-4 py-2 text-sm sm:text-base font-semibold border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] text-[#111111] dark:text-[#F5F5F5] rounded-md group active:scale-[0.98] cursor-pointer"
-      >
-        <svg class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-          <path d="M3 3v5h5"></path>
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-          <path d="M16 16h5v5"></path>
+    <section class="w-full text-center" aria-labelledby="offline-heading">
+      <div class="flex flex-col items-center gap-3 pb-7 sm:pb-8">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 193 216"
+          fill="currentColor"
+          class="w-10 sm:w-11 h-auto text-[#111111] dark:text-[#F5F5F5]"
+          aria-hidden="true"
+        >
+          <path d="M52,96c-1.061,0 -2.078,-0.421 -2.828,-1.172c-0.75,-0.75 -1.172,-1.768 -1.172,-2.828c0,-9.04 0,-30.96 0,-40c0,-2.209 1.791,-4 4,-4c15.616,0 72.384,0 88,0c1.061,0 2.078,0.421 2.828,1.172c0.75,0.75 1.172,1.768 1.172,2.828l0,68c-0,26.51 -21.49,48 -48,48c-25.058,0 -45.631,-19.2 -47.809,-43.692c-0.086,-1.104 0.293,-2.194 1.045,-3.007c0.752,-0.813 1.81,-1.275 2.917,-1.275c4.561,-0.026 11.815,-0.026 16.175,-0.026c2.003,0 3.697,1.482 3.964,3.468c1.641,11.615 11.633,20.532 23.709,20.532c13.255,0 24,-10.745 24,-24l-0,-44c-0,-2.209 -1.791,-4 -4,-4l-40,0c-1.061,0 -2.078,0.421 -2.828,1.172c-0.75,0.75 -1.172,1.768 -1.172,2.828c-0,4.439 -0,11.561 -0,16c0,1.061 -0.421,2.078 -1.172,2.828c-0.75,0.75 -1.768,1.172 -2.828,1.172l-16,0Zm-48,-48c-1.061,0 -2.078,-0.421 -2.828,-1.172c-0.75,-0.75 -1.172,-1.768 -1.172,-2.828c0,-9.04 0,-30.96 0,-40c0,-2.209 1.791,-4 4,-4c24.957,-0 159.043,-0 184,-0c2.209,0 4,1.791 4,4c-0,20.837 -0,116 -0,116c-0,53.019 -42.981,96 -96,96c-51.632,-0 -93.744,-40.761 -95.912,-91.86c-0.038,-1.081 0.365,-2.132 1.117,-2.91c0.752,-0.778 1.787,-1.218 2.87,-1.218c4.484,-0.011 11.638,-0.011 16.044,-0.011c2.141,0 3.902,1.686 3.996,3.825c1.975,37.987 33.405,68.175 71.886,68.175c39.764,0 72,-32.235 72,-72l-0,-92c0,-2.209 -1.791,-4 -4,-4c-20.681,-0 -115.319,-0 -136,-0c-1.061,0 -2.078,0.421 -2.828,1.172c-0.75,0.75 -1.172,1.768 -1.172,2.828c-0,4.439 -0,11.561 -0,16c0,1.061 -0.421,2.078 -1.172,2.828c-0.75,0.75 -1.768,1.172 -2.828,1.172l-16,0Zm20,44c0,1.061 -0.421,2.078 -1.172,2.828c-0.75,0.75 -1.768,1.172 -2.828,1.172l-16,0c-1.061,0 -2.078,-0.421 -2.828,-1.172c-0.75,-0.75 -1.172,-1.768 -1.172,-2.828l0,-16c-0,-1.061 0.421,-2.078 1.172,-2.828c0.75,-0.75 1.768,-1.172 2.828,-1.172l16,0c1.061,-0 2.078,0.421 2.828,1.172c0.75,0.75 1.172,1.768 1.172,2.828l0,16Z" />
         </svg>
-        <span>Refresh</span>
-      </button>
+        <div class="text-lg sm:text-xl font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
+          Jakub Joniec
+        </div>
+      </div>
+
+      <div class="pt-7 sm:pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-3">
+        <h1
+          id="offline-heading"
+          class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-tight"
+        >
+          Unable to load this page.
+        </h1>
+
+        <p class="text-base text-[#262626] dark:text-[#D4D4D4] max-w-xs mx-auto leading-relaxed font-normal">
+          Check your network connection or come back later.
+        </p>
+
+        <div class="pt-3">
+          <button
+            id="offline-refresh-btn"
+            type="button"
+            class="surface-btn inline-flex items-center justify-center gap-2 px-4 py-2 text-sm sm:text-base font-semibold border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] text-[#111111] dark:text-[#F5F5F5] rounded-md group active:scale-[0.98] cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span>Try again</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="text-center font-mono text-xs text-[#666666] dark:text-[#8A8A8A]">
+      joniec.dev
     </div>
-  </section>
+  </div>
 
   <script is:inline>
-    document.getElementById('offline-refresh-btn')?.addEventListener('click', () => {
-      window.location.reload();
-    });
+    (() => {
+      const retry = () => {
+        if (window.location.pathname.startsWith('/offline')) {
+          window.location.replace('/');
+        } else {
+          window.location.reload();
+        }
+      };
+
+      document.getElementById('offline-refresh-btn')?.addEventListener('click', retry);
+      window.addEventListener('online', retry);
+    })();
   </script>
 </BaseLayout>
