@@ -24,13 +24,13 @@ The visual style leans into Swiss Design and clean technical documentation rathe
 A lightweight Service Worker and built-in browser features make navigating the site feel quick without storing page content locally:
 
 - **Lean technical cache:** Styles are inlined into the HTML so first visits render in one round-trip. The Service Worker only caches shared assets (~160 KB — fonts, icons, manifests, and the `/offline` page), leaving pages and article images online-only.
-- **Short-term prefetch & smooth transitions:** Speculation Rules (with a small prefetch fallback for Safari, Firefox, and privacy browsers) and short HTTP caching keep page switches instant during a visit. Native CSS View Transitions and `<link rel="expect">` keep navigation smooth and avoid partial rendering.
+- **Short-term prefetch:** Speculation Rules (with a small prefetch fallback for Safari, Firefox, and privacy browsers) and short HTTP caching keep page switches instant during a visit, while `<link rel="expect">` avoids partial rendering on first load.
 - **Installable app & offline fallback:** Can be installed as a standalone app on desktop and mobile, with iOS safe-area spacing, synced light/dark title-bar colors, and a clean full-screen offline screen that reloads automatically once you're back online.
 - **Quiet updates:** Since pages always load fresh from the network, Service Worker updates happen silently in the background without reloading what you're reading.
 
 ## Under the Hood
 
-- **Minimal JavaScript:** Interactive UI — theme switching, the mobile menu, hiding the header when scrolling on short landscape screens, and the progressive prefetch fallback — runs on roughly 250 lines of plain inline JavaScript.
+- **Minimal JavaScript:** Interactive UI — theme switching, the mobile menu, hiding the header when scrolling on short landscape screens, and the progressive prefetch fallback — runs on roughly 200 lines of plain inline JavaScript.
 - **Flicker-free dark mode:** Theme preference is resolved before first paint so the page never flashes white at night. System theme detection works automatically on your first visit, with a simple two-state toggle in the header for manual overrides.
 - **Reader Mode & full-text RSS:** Markdown posts are validated and optimized at build time (including automatic WebP images) and transformed so tables, task lists, footnotes, and GitHub project cards display cleanly in browser Reader Modes as well as RSS readers. The RSS feed ships full article content rather than short summaries.
 - **Search, AI & security:** Includes linked Schema.org structured data, an automatically generated `llms.txt` summary and XML sitemap, plus strict security and cache headers configured for Cloudflare Workers.
@@ -54,7 +54,7 @@ A lightweight Service Worker and built-in browser features make navigating the s
 │   ├── content/blog/      # Markdown blog posts
 │   ├── layouts/           # BaseLayout (meta tags, structured data, theme, speculation rules & SW setup)
 │   ├── pages/             # Routes + build-time rss.xml.ts and llms.txt.ts
-│   ├── styles/            # Font rules, theme variables, view transitions, prose & task-list styles
+│   ├── styles/            # Font rules, theme variables, prose & task-list styles
 │   └── content.config.ts  # Content collection loader & schema
 ├── astro.config.mjs       # Astro, PWA, syntax highlighting, and Markdown pipeline config
 └── wrangler.jsonc         # Cloudflare Workers static assets & branch previews config

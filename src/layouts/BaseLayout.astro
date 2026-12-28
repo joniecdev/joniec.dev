@@ -142,7 +142,7 @@ const articleSchema = type === 'article' ? {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[minimal && '!overflow-hidden ![scrollbar-gutter:auto]']}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -264,24 +264,6 @@ const articleSchema = type === 'article' ? {
                     { "href_matches": "/*" },
                     { "not": { "href_matches": "/offline" } },
                     { "not": { "href_matches": "/offline/*" } },
-                    { "not": { "href_matches": "/rss.xml" } },
-                    { "not": { "href_matches": "/llms.txt" } },
-                    { "not": { "href_matches": "/*.xml" } },
-                    { "not": { "href_matches": "/*.txt" } }
-                  ]
-                },
-                "eagerness": "moderate"
-              }
-            ],
-            "prerender": [
-              {
-                "where": {
-                  "and": [
-                    { "href_matches": "/*" },
-                    { "not": { "href_matches": "/offline" } },
-                    { "not": { "href_matches": "/offline/*" } },
-                    { "not": { "href_matches": "/rss.xml" } },
-                    { "not": { "href_matches": "/llms.txt" } },
                     { "not": { "href_matches": "/*.xml" } },
                     { "not": { "href_matches": "/*.txt" } }
                   ]
@@ -332,41 +314,6 @@ const articleSchema = type === 'article' ? {
             if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
 
             const seen = new Set();
-            const STORAGE_KEY = 'joniec_pf';
-            const TTL_MS = 50000;
-
-            const normalizeKey = (urlObj) => {
-              const cleanPath =
-                urlObj.pathname.length > 1 && urlObj.pathname.endsWith('/')
-                  ? urlObj.pathname.slice(0, -1)
-                  : urlObj.pathname;
-              return urlObj.origin + cleanPath + urlObj.search;
-            };
-
-            const wasRecentlyPrefetched = (key) => {
-              try {
-                const map = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
-                return typeof map[key] === 'number' && Date.now() - map[key] < TTL_MS;
-              } catch {
-                return false;
-              }
-            };
-
-            const markPrefetched = (key) => {
-              try {
-                const now = Date.now();
-                const raw = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
-                const next = {};
-                for (const [k, ts] of Object.entries(raw)) {
-                  if (typeof ts === 'number' && now - ts < TTL_MS) next[k] = ts;
-                }
-                next[key] = now;
-                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-              } catch {}
-            };
-
-            markPrefetched(normalizeKey(new URL(location.href)));
-
             const supportsLinkPrefetch = (() => {
               try {
                 return document.createElement('link').relList?.supports?.('prefetch') ?? false;
@@ -384,13 +331,18 @@ const articleSchema = type === 'article' ? {
                 return;
               }
               if (url.origin !== location.origin) return;
-              if (url.pathname === location.pathname && url.search === location.search) return;
-              if (url.pathname === '/offline' || /\.(xml|txt)$/i.test(url.pathname)) return;
+              const cleanPath =
+                url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
+              const curPath =
+                location.pathname.length > 1 && location.pathname.endsWith('/')
+                  ? location.pathname.slice(0, -1)
+                  : location.pathname;
+              if (cleanPath === curPath && url.search === location.search) return;
+              if (cleanPath === '/offline' || /\.(xml|txt)$/i.test(cleanPath)) return;
 
-              const key = normalizeKey(url);
-              if (seen.has(key) || wasRecentlyPrefetched(key)) return;
+              const key = url.origin + cleanPath + url.search;
+              if (seen.has(key)) return;
               seen.add(key);
-              markPrefetched(key);
 
               if (supportsLinkPrefetch) {
                 const link = document.createElement('link');
@@ -460,8 +412,6 @@ const articleSchema = type === 'article' ? {
               navigator.serviceWorker
                 .register('/sw.js', { updateViaCache: 'none' })
                 .then((registration) => {
-                  registration.update().catch(() => {});
-
                   document.addEventListener('visibilitychange', () => {
                     if (document.visibilityState === 'visible') {
                       registration.update().catch(() => {});
