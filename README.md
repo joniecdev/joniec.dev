@@ -16,17 +16,17 @@ I wanted a fast, low-maintenance site that I don't have to babysit. Everything c
 The visual style leans into Swiss Design and clean technical documentation rather than gradients or heavy animations:
 
 - A focused single-column layout with thin borders and a monochrome palette built around my "J" monogram — pure white in light mode and neutral charcoal (without a blue tint) in dark mode, with slightly softer contrast on body text so longer articles stay comfortable to read.
-- Locally hosted Outfit fonts, preloaded, split by character range, and paired with `font-size-adjust` metric normalization so there are no requests to Google Fonts and no layout shift on load.
+- Locally hosted Outfit fonts, preloaded, split by character range, and balanced with `font-size-adjust` so there are no requests to Google Fonts and no layout shift on load.
 - Small details that keep the interface steady: a reserved scrollbar gutter so the layout never jumps horizontally between short and long pages, simple inline SVG arrows that distinguish internal navigation from external links without an icon library, and a mobile menu aligned directly to the Contact button in the header.
 
 ## PWA & Instant Loading
 
-Even without a client-side router or persistent content caching, a lightweight Service Worker and native browser primitives make browsing feel like a native app:
+A lightweight Service Worker and built-in browser features make navigating the site feel quick without storing page content locally:
 
-- **Stateless content, cached technical shell:** Stylesheets are inlined directly into HTML so cold visits render in a single round-trip without render-blocking CSS requests, while the Service Worker precaches only technical assets (~160 KB — Outfit fonts, PWA icons, manifests, and the self-contained `/offline` fallback) without storing any page HTML or article images on the visitor's device.
-- **Speculative navigation & native transitions:** Uses the Speculation Rules API (with a small progressive prefetch fallback for Safari, Firefox, and privacy browsers that respects `Save-Data` and slow connections) paired with short-lived HTTP caching so switching between pages feels instant without long-term local retention. Cross-document CSS View Transitions smoothly transition page content, while `<link rel="expect" blocking="render">` waits for above-the-fold markup so pages paint atomically in a single frame.
-- **Installable app & full-screen offline state:** Can be installed as a standalone app on desktop and mobile, with proper iOS notch/safe-area spacing, automatic title-bar color syncing whenever you switch between light and dark mode, and a minimal full-screen connection fallback that reloads automatically once connectivity returns.
-- **Silent background updates:** Because pages are never served from a stale precached HTML snapshot, Service Worker updates activate quietly in the background without mid-session forced reloads.
+- **Lean technical cache:** Styles are inlined into the HTML so first visits render in one round-trip. The Service Worker only caches shared assets (~160 KB — fonts, icons, manifests, and the `/offline` page), leaving pages and article images online-only.
+- **Short-term prefetch & smooth transitions:** Speculation Rules (with a small prefetch fallback for Safari, Firefox, and privacy browsers) and short HTTP caching keep page switches instant during a visit. Native CSS View Transitions and `<link rel="expect">` keep navigation smooth and avoid partial rendering.
+- **Installable app & offline fallback:** Can be installed as a standalone app on desktop and mobile, with iOS safe-area spacing, synced light/dark title-bar colors, and a clean full-screen offline screen that reloads automatically once you're back online.
+- **Quiet updates:** Since pages always load fresh from the network, Service Worker updates happen silently in the background without reloading what you're reading.
 
 ## Under the Hood
 
