@@ -182,7 +182,7 @@ const isBlog = pathname.startsWith('/blog');
       window.removeEventListener('keydown', cancelSmoothScroll);
     };
 
-    const fastScrollTo = (target, duration = 320) => {
+    const fastScrollTo = (target, duration = 460) => {
       cancelSmoothScroll();
       if (prefersReducedMotion()) {
         target.scrollIntoView({ behavior: 'auto' });
@@ -209,7 +209,7 @@ const isBlog = pathname.startsWith('/blog');
         if (!startTime) startTime = now;
         const elapsed = now - startTime;
         const t = Math.min(1, elapsed / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         window.scrollTo({ top: Math.round(startY + distance * eased), behavior: 'instant' });
         if (t < 1) {
           scrollRaf = requestAnimationFrame(step);
@@ -222,18 +222,28 @@ const isBlog = pathname.startsWith('/blog');
       scrollRaf = requestAnimationFrame(step);
     };
 
+    const CONTACT_SCROLL_KEY = 'joniec_scroll_contact';
+
     if (contactBtn) {
       contactBtn.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
         const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
         if (isHomePage) {
           e.preventDefault();
           const contactSection = document.getElementById('contact');
           if (contactSection) {
-            fastScrollTo(contactSection, 320);
+            fastScrollTo(contactSection, 460);
             if (window.location.hash !== '#contact') {
               history.pushState(null, '', '#contact');
             }
           }
+        } else {
+          try {
+            sessionStorage.setItem(CONTACT_SCROLL_KEY, '1');
+            e.preventDefault();
+            window.location.assign('/');
+          } catch (err) {}
         }
         if (e.detail !== 0) {
           contactBtn.blur();
@@ -241,17 +251,43 @@ const isBlog = pathname.startsWith('/blog');
       };
     }
 
-    if (window.location.hash === '#contact') {
-      const startHashScroll = () => {
+    let pendingContactScroll = false;
+    try {
+      if (sessionStorage.getItem(CONTACT_SCROLL_KEY) === '1') {
+        sessionStorage.removeItem(CONTACT_SCROLL_KEY);
+        pendingContactScroll = true;
+      }
+    } catch (err) {}
+
+    if (pendingContactScroll || window.location.hash === '#contact') {
+      const scrollToContact = () => {
         const contactSection = document.getElementById('contact');
         if (contactSection) {
-          requestAnimationFrame(() => fastScrollTo(contactSection, 340));
+          fastScrollTo(contactSection, 500);
+          if (window.location.hash !== '#contact') {
+            history.replaceState(null, '', '#contact');
+          }
         }
       };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startHashScroll, { once: true });
+
+      if ('onpagereveal' in window) {
+        window.addEventListener(
+          'pagereveal',
+          (e) => {
+            if (e.viewTransition && !prefersReducedMotion()) {
+              e.viewTransition.finished.then(() => {
+                requestAnimationFrame(scrollToContact);
+              });
+            } else {
+              requestAnimationFrame(scrollToContact);
+            }
+          },
+          { once: true }
+        );
+      } else if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(scrollToContact), { once: true });
       } else {
-        startHashScroll();
+        requestAnimationFrame(scrollToContact);
       }
     }
   };
