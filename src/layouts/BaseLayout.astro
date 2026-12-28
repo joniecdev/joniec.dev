@@ -253,23 +253,6 @@ const articleSchema = type === 'article' ? {
       import.meta.env.PROD && (
         <script is:inline>
           if ('serviceWorker' in navigator) {
-            let hasController = Boolean(navigator.serviceWorker.controller);
-            let refreshing = false;
-
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-              if (!hasController) {
-                hasController = true;
-                return;
-              }
-              if (refreshing) return;
-              const path = window.location.pathname;
-              const isBlogArticle = path.startsWith('/blog/') && path.length > 6;
-              if (!isBlogArticle) {
-                refreshing = true;
-                window.location.reload();
-              }
-            });
-
             const registerSw = () => {
               navigator.serviceWorker
                 .register('/sw.js', { updateViaCache: 'none' })
