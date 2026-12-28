@@ -80,7 +80,6 @@
 
   html {
     color-scheme: light;
-    height: 100%;
     @apply bg-white text-[#111111] antialiased scroll-smooth text-[17px] md:text-[17.5px] xl:text-[18px];
     overflow-y: scroll;
     scrollbar-gutter: stable;
@@ -148,6 +147,10 @@
   @view-transition {
     navigation: none;
   }
+}
+
+::view-transition-group(root) {
+  animation: none;
 }
 
 ::view-transition-old(root),
