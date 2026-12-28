@@ -306,26 +306,32 @@ const isBlog = pathname.startsWith('/blog');
     if (!header) return;
 
     const shortQuery = window.matchMedia('(max-height: 500px)');
-    let lastY = window.scrollY;
+    let lastY = 0;
+    let initializedY = false;
     let ticking = false;
 
     const resetHeader = () => {
       header.classList.remove('is-hidden');
-      lastY = window.scrollY;
+      initializedY = false;
     };
 
     const updateOnScroll = () => {
       ticking = false;
+      const currentY = window.scrollY;
+      if (!initializedY) {
+        lastY = currentY;
+        initializedY = true;
+      }
       if (!shortQuery.matches) {
         if (header.classList.contains('is-hidden')) {
           header.classList.remove('is-hidden');
         }
-        lastY = window.scrollY;
+        lastY = currentY;
         return;
       }
 
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const y = Math.max(0, Math.min(window.scrollY, maxScroll));
+      const y = Math.max(0, Math.min(currentY, maxScroll));
       const delta = y - lastY;
 
       if (y <= header.offsetHeight) {

@@ -68,7 +68,6 @@ export default defineConfig({
         navigateFallback: null,
         globPatterns: [
           'offline/index.html',
-          '_astro/*.css',
           'fonts/*.woff2',
           'favicon.svg',
           'icon-*.png',
@@ -206,6 +205,6 @@ export default defineConfig({
     ],
   },
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
 });
