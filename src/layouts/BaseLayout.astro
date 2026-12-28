@@ -294,7 +294,7 @@ const articleSchema = type === 'article' ? {
       )
     }
   </head>
-  <body class:list={['flex flex-col', minimal ? 'min-h-dvh' : 'min-h-screen']}>
+  <body class:list={['flex flex-col', minimal ? 'overflow-hidden' : 'min-h-screen']}>
     {
       !minimal && (
         <a
@@ -310,7 +310,7 @@ const articleSchema = type === 'article' ? {
       minimal ? (
         <main
           id="main-content"
-          class="flex-grow flex flex-col pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)]"
+          class="fixed inset-0 flex flex-col overflow-y-auto pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)]"
         >
           <slot />
         </main>
