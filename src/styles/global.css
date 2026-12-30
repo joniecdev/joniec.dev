@@ -155,6 +155,25 @@
   }
 }
 
+.site-header-bar {
+  --header-rgb: 255, 255, 255;
+  --safe-top: env(safe-area-inset-top, 0px);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(var(--header-rgb), 1) 0%,
+    rgba(var(--header-rgb), 1) calc(var(--safe-top) * 0.25),
+    rgba(var(--header-rgb), 0.88) calc(var(--safe-top) * 0.55 + (100% - var(--safe-top)) * 0.1),
+    rgba(var(--header-rgb), 0.72) calc(var(--safe-top) * 0.85 + (100% - var(--safe-top)) * 0.24),
+    rgba(var(--header-rgb), 0.62) calc(var(--safe-top) + (100% - var(--safe-top)) * 0.4),
+    rgba(var(--header-rgb), 0.6) calc(var(--safe-top) + (100% - var(--safe-top)) * 0.56),
+    rgba(var(--header-rgb), 0.6) 100%
+  );
+}
+
+html.dark .site-header-bar {
+  --header-rgb: 10, 10, 10;
+}
+
 @media (max-height: 500px) {
   .site-header.is-hidden:not(:focus-within):not([data-menu-open="true"]) {
     transform: translateY(-100%);
