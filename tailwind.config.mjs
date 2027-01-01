@@ -36,7 +36,7 @@ export default {
         'popover': '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.04)',
         'popover-dark': '0 10px 25px -5px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.04)',
       },
-      typography: () => ({
+      typography: ({ theme }) => ({
         DEFAULT: {
           css: {
             '--tw-prose-body': '#262626',
@@ -75,12 +75,31 @@ export default {
             '--tw-prose-invert-pre-bg': '#141414',
             '--tw-prose-invert-th-borders': '#383838',
             '--tw-prose-invert-td-borders': '#383838',
-            'h1 strong, h2 strong, h3 strong, h4 strong': {
+            h1: {
+              fontWeight: '600',
+            },
+            h2: {
+              fontWeight: '600',
+            },
+            'h1 strong': {
+              fontWeight: '600',
+            },
+            'h2 strong': {
+              fontWeight: '600',
+            },
+            'h3 strong': {
+              fontWeight: '600',
+            },
+            'h4 strong': {
               fontWeight: '600',
             },
             h4: {
               fontSize: '1.08em',
               lineHeight: '1.45',
+            },
+            kbd: {
+              fontFamily: theme('fontFamily.mono').join(', '),
+              fontWeight: '500',
             },
           },
         },

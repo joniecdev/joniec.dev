@@ -152,7 +152,13 @@
   body {
     @apply font-sans selection:bg-neutral-200 selection:text-[#111111] dark:selection:bg-neutral-800 dark:selection:text-[#F5F5F5];
     font-size-adjust: from-font;
+    font-synthesis-weight: none;
     overflow-x: clip;
+  }
+
+  b,
+  strong {
+    font-weight: 600;
   }
 
   code,
