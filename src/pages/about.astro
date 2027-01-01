@@ -28,54 +28,55 @@ const aboutPhoto = Object.values(aboutImages)[0]?.default;
   </div>
 
   <article>
-    <header class="pb-8 sm:pb-10">
+    <header class="pb-8 sm:pb-12 space-y-3.5">
       <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-tight">
         About me
       </h1>
-    </header>
-
-    {
-      aboutPhoto && (
-        <figure class="pb-8 sm:pb-10">
-          <Image
-            src={aboutPhoto}
-            alt={aboutPhotoAlt}
-            width={1560}
-            format="webp"
-            quality={80}
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="w-full aspect-video object-cover rounded-lg border border-neutral-200 dark:border-neutral-800 shadow-subtle dark:shadow-subtle-dark"
-          />
-        </figure>
-      )
-    }
-
-    <div class="space-y-6 font-normal">
-      <p class="text-base sm:text-lg text-[#111111] dark:text-[#F5F5F5] leading-relaxed">
+      <p class="text-base sm:text-lg text-[#262626] dark:text-[#D4D4D4] leading-relaxed font-normal">
         I'm a technology enthusiast from Poland. While most people use electronic devices and IT systems right out of the box, I tend to take things apart to see how they work. Sometimes there's simply no off-the-shelf solution for what you need - that's when it's time to build your own or connect separate tools together and make them fit into one practical whole. And isn't that rewarding?
       </p>
+    </header>
 
-      <p class="font-mono text-sm text-[#525252] dark:text-[#9E9E9E] leading-relaxed">
-        // It started early: while most kids played with their toys, I was opening perfectly healthy electronics to see how they worked. Not every device survived my "repairs," but the curiosity stuck.
-      </p>
+    <div class="pt-8 sm:pt-12 border-t border-neutral-200 dark:border-neutral-800">
+      {
+        aboutPhoto && (
+          <figure class="pb-8 sm:pb-10">
+            <Image
+              src={aboutPhoto}
+              alt={aboutPhotoAlt}
+              width={1560}
+              format="webp"
+              quality={80}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full aspect-video object-cover rounded-lg border border-neutral-200 dark:border-neutral-800 shadow-subtle dark:shadow-subtle-dark"
+            />
+          </figure>
+        )
+      }
 
-      <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
-        My technical school years gave me the opportunity to tinker around a lot with my own PCs and operating systems, create microcontroller-based home automation solutions or connect computers in my house into a network. I also turned an old laptop into my first Linux server. Eventually I became the go-to person whenever something needed fixing - often coordinating small teams for bigger projects. During internships I built practical tools that were actually used in production. I'm not attached to any particular programming language: sometimes code is enough, but other times you need to mix it with hardware or AI-based solutions to solve the actual problem.
-      </p>
+      <div class="space-y-6 font-normal">
+        <p class="font-mono text-sm text-[#525252] dark:text-[#9E9E9E] leading-relaxed">
+          // It started early: while most kids played with their toys, I was opening perfectly healthy electronics to see how they worked. Not every device survived my "repairs," but the curiosity stuck.
+        </p>
 
-      <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
-        I balance part-time Computer Science engineering studies at university with onsite L2 IT support for a large distributed enterprise. Working in a big company means working with a huge variety of systems - from standard workstations all the way up to very specialized technical stations, all under strict SLAs. Large environments are where you learn the most (I much prefer applying knowledge rather than accumulating certificates). Of course I have done various technical courses and industry qualifications over the years, but what really drives me is finding ways to replace tedious manual work with reliable automation. I like scripting processes that work not just once, but every time.
-      </p>
+        <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
+          My technical school years gave me the opportunity to tinker around a lot with my own PCs and operating systems, create microcontroller-based home automation solutions or connect computers in my house into a network. I also turned an old laptop into my first Linux server. Eventually I became the go-to person whenever something needed fixing - often coordinating small teams for bigger projects. During internships I built practical tools that were actually used in production. I'm not attached to any particular programming language: sometimes code is enough, but other times you need to mix it with hardware or AI-based solutions to solve the actual problem.
+        </p>
 
-      <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
-        So what do I like doing with all this knowledge? A homelab full of hundreds of abandoned containers isn't my goal, but quality over quantity for sure! I like designing secure systems without introducing any friction into your daily life. It's a pretty neat ecosystem when it all works together: Proxmox and redundant ZFS running isolated services behind HTTPS, secured by an identity provider with passkeys and external access independent of the home IP address through Cloudflare and a VPS. Type your own subdomain and the local DNS server, reverse proxy and fast zero-touch identity provider start working effortlessly. I don't even have to think about it.
-      </p>
+        <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
+          I balance part-time Computer Science engineering studies at university with onsite L2 IT support for a large distributed enterprise. Working in a big company means working with a huge variety of systems - from standard workstations all the way up to very specialized technical stations, all under strict SLAs. Large environments are where you learn the most (I much prefer applying knowledge rather than accumulating certificates). Of course I have done various technical courses and industry qualifications over the years, but what really drives me is finding ways to replace tedious manual work with reliable automation. I like scripting processes that work not just once, but every time.
+        </p>
 
-      <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
-        In my free time I like filming things with my camera gear: trips, events or even just for friends to remember special moments. I'm a fan of minimalist logos and branding design as well as clean interfaces (including this website). When the weather allows, I enjoy cycling around casually in warm seasons and skiing during winter months. Outside of IT stuff, spaceflight and watching live rocket launches are fascinating! If you want to know more, <a href="/blog" class="text-[#111111] dark:text-[#F5F5F5] animated-underline !decoration-neutral-300 dark:!decoration-neutral-700 hover:!decoration-current dark:hover:!decoration-current">check out the blog</a> or <a href="/#contact" class="text-[#111111] dark:text-[#F5F5F5] animated-underline !decoration-neutral-300 dark:!decoration-neutral-700 hover:!decoration-current dark:hover:!decoration-current">drop me a message</a>.
-      </p>
+        <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
+          So what do I like doing with all this knowledge? A homelab full of hundreds of abandoned containers isn't my goal, but quality over quantity for sure! I like designing secure systems without introducing any friction into your daily life. It's a pretty neat ecosystem when it all works together: Proxmox and redundant ZFS running isolated services behind HTTPS, secured by an identity provider with passkeys and external access independent of the home IP address through Cloudflare and a VPS. Type your own subdomain and the local DNS server, reverse proxy and fast zero-touch identity provider start working effortlessly. I don't even have to think about it.
+        </p>
+
+        <p class="text-base text-[#262626] dark:text-[#D4D4D4] leading-[1.75]">
+          In my free time I like filming things with my camera gear: trips, events or even just for friends to remember special moments. I'm a fan of minimalist logos and branding design as well as clean interfaces (including this website). When the weather allows, I enjoy cycling around casually in warm seasons and skiing during winter months. Outside of IT stuff, spaceflight and watching live rocket launches are fascinating! If you want to know more, <a href="/blog" class="text-[#111111] dark:text-[#F5F5F5] animated-underline !decoration-neutral-300 dark:!decoration-neutral-700 hover:!decoration-current dark:hover:!decoration-current">check out the blog</a> or <a href="/#contact" class="text-[#111111] dark:text-[#F5F5F5] animated-underline !decoration-neutral-300 dark:!decoration-neutral-700 hover:!decoration-current dark:hover:!decoration-current">drop me a message</a>.
+        </p>
+      </div>
     </div>
   </article>
 </BaseLayout>
