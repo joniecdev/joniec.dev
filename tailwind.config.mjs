@@ -13,7 +13,8 @@ export default {
         short: { raw: '(max-height: 500px)' },
       },
       fontFamily: {
-        sans: ['Outfit', ...defaultTheme.fontFamily.sans],
+        sans: ['Onest', ...defaultTheme.fontFamily.sans],
+        display: ['Outfit', ...defaultTheme.fontFamily.sans],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
       },
       colors: {
@@ -74,6 +75,13 @@ export default {
             '--tw-prose-invert-pre-bg': '#141414',
             '--tw-prose-invert-th-borders': '#383838',
             '--tw-prose-invert-td-borders': '#383838',
+            'h1 strong, h2 strong, h3 strong, h4 strong': {
+              fontWeight: '600',
+            },
+            h4: {
+              fontSize: '1.08em',
+              lineHeight: '1.45',
+            },
           },
         },
       }),

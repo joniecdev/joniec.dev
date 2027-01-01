@@ -63,11 +63,11 @@ const contacts = [
 
 <BaseLayout>
   <section class="pb-8 sm:pb-12">
-    <div class="space-y-4">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-tight">
+    <div class="space-y-3.5">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-tight">
         Hi, I'm Jakub.
       </h1>
-      <p class="text-lg sm:text-xl text-[#262626] dark:text-[#D4D4D4] leading-relaxed max-w-2xl font-normal">
+      <p class="text-base sm:text-lg text-[#262626] dark:text-[#D4D4D4] leading-relaxed max-w-2xl font-normal">
         I'm into technology and how all the pieces fit together. I enjoy systems integration and convincing separate tools to work with each other. Welcome, have a look around!
       </p>
     </div>
@@ -103,7 +103,7 @@ const contacts = [
       {
         techStack.map((tech) => (
           <div class="surface-card border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] p-4 sm:p-5 rounded-lg transition-colors duration-300">
-            <div class="text-base sm:text-lg font-semibold text-[#111111] dark:text-[#F5F5F5]">
+            <div class="font-display text-[1.0625rem] sm:text-lg font-semibold text-[#111111] dark:text-[#F5F5F5]">
               {tech.name}
             </div>
             <div class="mt-1 text-base font-normal text-[#262626] dark:text-[#D4D4D4] leading-relaxed">
@@ -135,7 +135,7 @@ const contacts = [
               <div class="font-mono text-xs text-[#666666] dark:text-[#8A8A8A] uppercase tracking-wider">
                 Page
               </div>
-              <div class="text-lg sm:text-xl font-semibold text-[#111111] dark:text-[#F5F5F5] animated-underline">
+              <div class="font-display text-lg sm:text-xl font-semibold text-[#111111] dark:text-[#F5F5F5] animated-underline">
                 About me
               </div>
             </div>
@@ -219,7 +219,7 @@ const contacts = [
                   <div class="font-mono text-xs text-[#666666] dark:text-[#8A8A8A] uppercase tracking-wider">
                     {c.label}
                   </div>
-                  <div class="text-base sm:text-lg font-semibold text-[#111111] dark:text-[#F5F5F5] animated-underline truncate">
+                  <div class="font-display text-[1.0625rem] sm:text-lg font-semibold text-[#111111] dark:text-[#F5F5F5] animated-underline truncate">
                     {c.value}
                   </div>
                 </div>

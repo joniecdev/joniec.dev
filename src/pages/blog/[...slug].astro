@@ -57,20 +57,20 @@ const postOgType = postOgImage ? ogMimeMap[postOgImage.format] : undefined;
         <time datetime={post.data.pubDate.toISOString()} class="text-xs">{dateStr}</time>
       </div>
 
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-tight">
+      <h1 class="text-2xl sm:text-3xl md:text-[2.125rem] font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5] leading-[1.2]">
         {post.data.title}
       </h1>
 
       {
         post.data.description && (
-          <p class="text-lg sm:text-xl text-[#262626] dark:text-[#D4D4D4] leading-relaxed font-normal">
+          <p class="text-base sm:text-lg text-[#262626] dark:text-[#D4D4D4] leading-relaxed font-normal">
             {post.data.description}
           </p>
         )
       }
     </header>
 
-    <div class="article-content prose dark:prose-invert max-w-none text-[#262626] dark:text-[#D4D4D4] prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[#111111] dark:prose-headings:text-[#F5F5F5] prose-strong:text-[#111111] dark:prose-strong:text-[#F5F5F5] prose-p:leading-relaxed prose-a:text-[#111111] dark:prose-a:text-[#F5F5F5] prose-a:underline prose-a:underline-offset-4 prose-a:decoration-neutral-300 dark:prose-a:decoration-neutral-700 hover:prose-a:decoration-current dark:hover:prose-a:decoration-current prose-a:transition-colors prose-hr:border-neutral-200 dark:prose-hr:border-neutral-800 prose-code:font-mono prose-pre:text-xs sm:prose-pre:text-sm prose-pre:border prose-pre:border-neutral-200 dark:prose-pre:border-neutral-800 prose-pre:rounded-lg prose-pre:max-w-full prose-pre:shadow-subtle dark:prose-pre:shadow-subtle-dark prose-img:rounded-lg prose-img:border prose-img:border-neutral-200 dark:prose-img:border-neutral-800 prose-img:shadow-subtle dark:prose-img:shadow-subtle-dark [&_th]:text-[#111111] dark:[&_th]:text-[#F5F5F5] [&_summary]:text-[#111111] dark:[&_summary]:text-[#F5F5F5] [&_summary]:cursor-pointer">
+    <div class="article-content prose dark:prose-invert max-w-none text-[#262626] dark:text-[#D4D4D4] prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-[#111111] dark:prose-headings:text-[#F5F5F5] prose-strong:text-[#111111] dark:prose-strong:text-[#F5F5F5] prose-p:leading-relaxed prose-a:text-[#111111] dark:prose-a:text-[#F5F5F5] prose-a:underline prose-a:underline-offset-4 prose-a:decoration-neutral-300 dark:prose-a:decoration-neutral-700 hover:prose-a:decoration-current dark:hover:prose-a:decoration-current prose-a:transition-colors prose-hr:border-neutral-200 dark:prose-hr:border-neutral-800 prose-code:font-mono prose-pre:text-xs sm:prose-pre:text-sm prose-pre:border prose-pre:border-neutral-200 dark:prose-pre:border-neutral-800 prose-pre:rounded-lg prose-pre:max-w-full prose-pre:shadow-subtle dark:prose-pre:shadow-subtle-dark prose-img:rounded-lg prose-img:border prose-img:border-neutral-200 dark:prose-img:border-neutral-800 prose-img:shadow-subtle dark:prose-img:shadow-subtle-dark [&_th]:text-[#111111] dark:[&_th]:text-[#F5F5F5] [&_summary]:text-[#111111] dark:[&_summary]:text-[#F5F5F5] [&_summary]:cursor-pointer">
       <Content />
       {post.data.project && <ProjectCard {...post.data.project} />}
     </div>
