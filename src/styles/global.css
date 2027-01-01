@@ -252,9 +252,17 @@ a.animated-underline:focus-visible {
 }
 
 a[data-footnote-backref] {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
   font-size: 0;
-  display: inline-flex;
-  align-items: center;
+  line-height: 0;
+  color: transparent;
+  text-indent: -9999px;
+  white-space: nowrap;
+  font-size-adjust: none;
   vertical-align: middle;
   margin-left: 0.25rem;
   opacity: 0.6;
@@ -264,9 +272,9 @@ a[data-footnote-backref] {
 
 a[data-footnote-backref]::after {
   content: '';
-  display: inline-block;
-  width: 14px;
-  height: 14px;
+  position: absolute;
+  inset: 0;
+  text-indent: 0;
   background-color: var(--text-primary);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 10l-5 5 5 5'/%3E%3Cpath d='M4 15h11a5 5 0 0 0 0-10h-1'/%3E%3C/svg%3E");
   mask-size: contain;
@@ -364,6 +372,29 @@ a[data-footnote-backref]:hover {
 .prose .table-wrapper > table {
   margin-top: 0;
   margin-bottom: 0;
+}
+
+.prose .code-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  background-color: #141414;
+  margin-top: 1.75em;
+  margin-bottom: 1.75em;
+  @apply shadow-subtle dark:shadow-subtle-dark;
+}
+
+.prose .code-wrapper > pre {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #383838 #141414;
 }
 
 .prose :not(pre) > code {

@@ -111,6 +111,16 @@ export default defineConfig({
       theme: 'github-dark',
       transformers: [
         {
+          root(node) {
+            node.children = [
+              {
+                type: 'element',
+                tagName: 'div',
+                properties: { className: ['code-wrapper'] },
+                children: node.children,
+              },
+            ];
+          },
           pre(node) {
             if (typeof node.properties.style === 'string') {
               node.properties.style = node.properties.style.replace(/#24292e/gi, '#141414');
