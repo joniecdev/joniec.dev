@@ -15,7 +15,7 @@ export default {
       fontFamily: {
         sans: ['Onest', ...defaultTheme.fontFamily.sans],
         display: ['Outfit', ...defaultTheme.fontFamily.sans],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
       },
       colors: {
         // Neutral scale for component border, underline, and surface utilities
@@ -49,7 +49,7 @@ export default {
             '--tw-prose-hr': '#D4D4D4',
             '--tw-prose-quotes': '#262626',
             '--tw-prose-quote-borders': '#D4D4D4',
-            '--tw-prose-captions': '#666666',
+            '--tw-prose-captions': '#525252',
             '--tw-prose-kbd': '#111111',
             '--tw-prose-kbd-shadows': 'rgb(17 17 17 / 10%)',
             '--tw-prose-code': '#111111',
@@ -67,7 +67,7 @@ export default {
             '--tw-prose-invert-hr': '#383838',
             '--tw-prose-invert-quotes': '#D4D4D4',
             '--tw-prose-invert-quote-borders': '#383838',
-            '--tw-prose-invert-captions': '#8A8A8A',
+            '--tw-prose-invert-captions': '#9E9E9E',
             '--tw-prose-invert-kbd': '#F5F5F5',
             '--tw-prose-invert-kbd-shadows': 'rgb(245 245 245 / 10%)',
             '--tw-prose-invert-code': '#F5F5F5',

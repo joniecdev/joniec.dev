@@ -16,7 +16,7 @@ I wanted a fast, low-maintenance site that I don't have to babysit. Everything c
 The visual style leans into Swiss Design and clean technical documentation rather than gradients or heavy animations:
 
 - A focused single-column layout with thin borders and a monochrome palette built around my "J" monogram — pure white in light mode and neutral charcoal (without a blue tint) in dark mode, with slightly softer contrast on body text so longer articles stay comfortable to read.
-- Locally hosted Outfit fonts, preloaded, split by character range, and balanced with `font-size-adjust` so there are no requests to Google Fonts and no layout shift on load.
+- Locally hosted Outfit, Onest, and JetBrains Mono fonts, preloaded, split by character range, and balanced with `font-size-adjust` so there are no requests to Google Fonts and no layout shift on load.
 - Small details that keep the interface steady: a reserved scrollbar gutter so the layout never jumps horizontally between short and long pages, simple inline SVG arrows that distinguish internal navigation from external links without an icon library, and a mobile menu aligned directly to the Contact button in the header.
 
 ## PWA & Instant Loading
