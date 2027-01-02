@@ -73,19 +73,25 @@ const contacts = [
     </div>
   </section>
 
-  <section class="py-8 sm:py-12 border-t border-neutral-200 dark:border-neutral-800 space-y-5 sm:space-y-6">
+  <section class="py-8 sm:py-12 border-t border-neutral-200 dark:border-neutral-800 space-y-6 sm:space-y-8">
     <h2 class="text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
       Focus Areas
     </h2>
 
-    <div class="space-y-4">
+    <div class="space-y-7 sm:space-y-8">
       {
-        areas.map((area) => (
-          <div class="surface-card border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] p-5 sm:p-7 rounded-lg transition-colors duration-300">
-            <h3 class="text-lg sm:text-xl font-semibold text-[#111111] dark:text-[#F5F5F5]">
+        areas.map((area, idx) => (
+          <div class="grid grid-cols-[auto_1fr] gap-x-3 sm:gap-x-3.5 gap-y-1.5 sm:gap-y-2 items-baseline">
+            <span
+              aria-hidden="true"
+              class="font-mono text-base text-[#525252] dark:text-[#9E9E9E] tabular-nums select-none"
+            >
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <h3 class="min-w-0 text-lg sm:text-xl font-semibold text-[#111111] dark:text-[#F5F5F5]">
               {area.title}
             </h3>
-            <p class="mt-2 text-base font-normal text-[#262626] dark:text-[#D4D4D4] leading-relaxed">
+            <p class="min-w-0 col-span-2 sm:col-span-1 sm:col-start-2 text-base font-normal text-[#262626] dark:text-[#D4D4D4] leading-relaxed">
               {area.description}
             </p>
           </div>
