@@ -229,6 +229,11 @@ export default defineConfig({
               node.properties.decoding ??= 'async';
             }
 
+            if (node.tagName === 'ol') {
+              node.properties = node.properties || {};
+              node.properties.role ??= 'list';
+            }
+
             if (
               node.tagName === 'ul' &&
               Array.isArray(node.properties?.className) &&
