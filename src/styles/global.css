@@ -207,9 +207,6 @@
 }
 
 @layer components {
-  .surface-card {
-    @apply shadow-subtle dark:shadow-subtle-dark;
-  }
   .surface-card-interactive {
     @apply shadow-subtle dark:shadow-subtle-dark hover:shadow-subtle-hover dark:hover:shadow-subtle-dark-hover transition-all duration-300;
   }
