@@ -100,25 +100,25 @@ const contacts = [
     </div>
   </section>
 
-  <section class="py-8 sm:py-12 border-t border-neutral-200 dark:border-neutral-800 space-y-5 sm:space-y-6">
+  <section class="py-8 sm:py-12 border-t border-neutral-200 dark:border-neutral-800 space-y-6 sm:space-y-7">
     <h2 class="text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
       Tech Stack
     </h2>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 sm:gap-y-7">
       {
         techStack.map((tech) => (
-          <div class="surface-card border border-neutral-200 dark:border-neutral-800 hover:border-[#111111] dark:hover:border-[#F5F5F5] p-4 sm:p-5 rounded-lg transition-colors duration-300">
-            <div class="font-display text-[1.0625rem] sm:text-lg font-semibold text-[#111111] dark:text-[#F5F5F5]">
+          <div class="min-w-0">
+            <dt class="font-display text-[1.0625rem] sm:text-lg font-semibold text-[#111111] dark:text-[#F5F5F5]">
               {tech.name}
-            </div>
-            <div class="mt-1 text-base font-normal text-[#262626] dark:text-[#D4D4D4] leading-relaxed">
+            </dt>
+            <dd class="mt-1.5 ml-2 border-l border-[#525252] dark:border-[#9E9E9E] pl-2 text-base font-normal text-[#262626] dark:text-[#D4D4D4] leading-relaxed">
               {tech.role}
-            </div>
+            </dd>
           </div>
         ))
       }
-    </div>
+    </dl>
   </section>
 
   <section class="py-8 sm:py-12 border-t border-neutral-200 dark:border-neutral-800 space-y-5 sm:space-y-6">
