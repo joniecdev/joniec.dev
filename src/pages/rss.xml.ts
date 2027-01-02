@@ -13,6 +13,7 @@ const escapeHtml = (value: string) =>
 const cleanRssHtml = (html: string, site: URL) =>
   html
     .replace(/<!DOCTYPE[^>]*>/gi, '')
+    .replace(/<div class="code-header">[\s\S]*?<\/button><\/div>/gi, '')
     .replace(/\sstyle="[^"]*"/gi, '')
     .replace(/\stabindex="0"/gi, '')
     .replace(/<input\b[^>]*type="checkbox"[^>]*>/gi, (tag) =>

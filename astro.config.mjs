@@ -112,12 +112,97 @@ export default defineConfig({
       transformers: [
         {
           root(node) {
+            const preNode = node.children.find(
+              (child) => child.type === 'element' && child.tagName === 'pre'
+            );
+            const rawLang =
+              typeof preNode?.properties?.dataLanguage === 'string'
+                ? preNode.properties.dataLanguage.trim().toLowerCase()
+                : '';
+            const langLabel = !rawLang || rawLang === 'plaintext' ? 'text' : rawLang;
+
+            const headerNode = {
+              type: 'element',
+              tagName: 'div',
+              properties: { className: ['code-header'] },
+              children: [
+                {
+                  type: 'element',
+                  tagName: 'span',
+                  properties: { className: ['code-lang'] },
+                  children: [{ type: 'text', value: langLabel }],
+                },
+                {
+                  type: 'element',
+                  tagName: 'button',
+                  properties: {
+                    type: 'button',
+                    className: ['code-copy-btn'],
+                    ariaLabel: 'Copy code',
+                    title: 'Copy code',
+                  },
+                  children: [
+                    {
+                      type: 'element',
+                      tagName: 'svg',
+                      properties: {
+                        className: ['copy-icon', 'w-4', 'h-4', 'block'],
+                        fill: 'none',
+                        viewBox: '0 0 24 24',
+                        stroke: 'currentColor',
+                        strokeWidth: '1.75',
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        ariaHidden: 'true',
+                      },
+                      children: [
+                        {
+                          type: 'element',
+                          tagName: 'rect',
+                          properties: { x: '9', y: '9', width: '13', height: '13', rx: '2', ry: '2' },
+                          children: [],
+                        },
+                        {
+                          type: 'element',
+                          tagName: 'path',
+                          properties: { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' },
+                          children: [],
+                        },
+                      ],
+                    },
+                    {
+                      type: 'element',
+                      tagName: 'svg',
+                      properties: {
+                        className: ['check-icon', 'w-4', 'h-4', 'hidden'],
+                        fill: 'none',
+                        viewBox: '0 0 24 24',
+                        stroke: 'currentColor',
+                        strokeWidth: '2',
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        ariaHidden: 'true',
+                      },
+                      children: [
+                        {
+                          type: 'element',
+                          tagName: 'polyline',
+                          properties: { points: '20 6 9 17 4 12' },
+                          children: [],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            };
+
             node.children = [
               {
                 type: 'element',
                 tagName: 'div',
                 properties: { className: ['code-wrapper'] },
-                children: node.children,
+                children: [headerNode, ...node.children],
               },
             ];
           },
@@ -142,6 +227,11 @@ export default defineConfig({
               node.properties = node.properties || {};
               node.properties.loading ??= 'lazy';
               node.properties.decoding ??= 'async';
+            }
+
+            if (node.tagName === 'ol') {
+              node.properties = node.properties || {};
+              node.properties.role ??= 'list';
             }
 
             if (

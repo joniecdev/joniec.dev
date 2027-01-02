@@ -75,7 +75,7 @@ const postOgType = postOgImage ? ogMimeMap[postOgImage.format] : undefined;
       {post.data.project && <ProjectCard {...post.data.project} />}
     </div>
 
-    <footer class="pt-6 sm:pt-8 border-t border-neutral-200 dark:border-neutral-800">
+    <footer class="pt-4 sm:pt-6">
       <a
         href="/blog"
         class="inline-flex items-center gap-1.5 font-mono text-sm text-[#262626] dark:text-[#D4D4D4] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors duration-300 group"
@@ -85,4 +85,74 @@ const postOgType = postOgImage ? ogMimeMap[postOgImage.format] : undefined;
       </a>
     </footer>
   </article>
+
+  <script is:inline>
+    (() => {
+      const container = document.querySelector('.article-content');
+      if (!container) return;
+
+      const timers = new WeakMap();
+
+      const copyText = async (text) => {
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      };
+
+      container.addEventListener('click', async (e) => {
+        const btn = e.target.closest?.('.code-copy-btn');
+        if (!btn) return;
+
+        const code = btn.closest('.code-wrapper')?.querySelector('pre code')?.textContent ?? '';
+        if (!code) return;
+
+        const copied = await copyText(code);
+        if (!copied) return;
+
+        const copyIcon = btn.querySelector('.copy-icon');
+        const checkIcon = btn.querySelector('.check-icon');
+
+        clearTimeout(timers.get(btn));
+        btn.setAttribute('aria-label', 'Code copied');
+        btn.setAttribute('title', 'Code copied');
+        copyIcon?.classList.add('hidden');
+        copyIcon?.classList.remove('block');
+        checkIcon?.classList.remove('hidden');
+        checkIcon?.classList.add('block');
+
+        timers.set(
+          btn,
+          window.setTimeout(() => {
+            btn.setAttribute('aria-label', 'Copy code');
+            btn.setAttribute('title', 'Copy code');
+            checkIcon?.classList.add('hidden');
+            checkIcon?.classList.remove('block');
+            copyIcon?.classList.remove('hidden');
+            copyIcon?.classList.add('block');
+          }, 2000)
+        );
+
+        if (e.detail !== 0) {
+          btn.blur();
+        }
+      });
+    })();
+  </script>
 </BaseLayout>
